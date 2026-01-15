@@ -1,0 +1,31 @@
+for(int j = 0; j < 5; j++){
+                    printf("temp -> %s \n", PatList[i].pat);
+                    // if(strcmp(tempPat, PatList[i].pat) == 0){
+                    //     //PatCMP  = true;
+                    //     //PatList[i].count++;
+                    //     break;
+
+                    //}//Checks the the current against the patterns in the dynamic array to see if they are equal
+                    
+                //     if(!PatCMP){
+                //         if((numPat + 1) > maxPat){
+                //             Pattern* newPatList = malloc((maxPat * 2) * sizeof(Pattern*));
+                //             maxPat *= 2;
+                //             for(int i = 0; i < numPat; i++){
+
+
+                //             }//Goes through dynamic array to copy items
+
+                //         }//Checks if the number of patterns exccedes the number of paterns the dynamic array can hold
+
+                        
+                //         else{
+                //             PatList[numPat].pat = (char*)malloc(wordSize * sizeof(char));
+                //             PatList[numPat].count = 1;
+                //             strcpy(PatList[numPat].pat, tempPat); //Copies the temp to the latest pattern in the dynamic array
+                //             numPat++;
+
+                //         }//The number of patterns does not currently exccede the max the dynamic array
+                        
+
+                //     }//Means the patterns are NOT EQUAL

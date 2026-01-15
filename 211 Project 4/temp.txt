@@ -1,0 +1,43 @@
+MinInfo minPopVoteAtLeastFast(State* states, int szStates, int start, int EVs, MinInfo** memo) {
+    MinInfo withCurrState;
+
+    // Base Case 1: If the required electoral votes (EVs) are 0 or less, we've reached a valid state combination
+    if (EVs <= 0) {
+        withCurrState.szSomeStates = 0;     // Number of states in this subset
+        withCurrState.subsetPVs = 0;        // Total popular votes needed in this subset of states
+        withCurrState.sufficientEVs = true; // A valid combination of states
+        return withCurrState;
+    }
+
+    // Base Case 2: If we've considered all states but still haven't achieved the required EVs
+    if (start == szStates) {
+        withCurrState.szSomeStates = 0;     // Number of states in this subset
+        withCurrState.subsetPVs = 0;        // Total popular votes needed in this subset of states
+        withCurrState.sufficientEVs = false; // No valid combination of states
+        return withCurrState;
+    }
+
+    if (memo[start][EVs].subsetPVs >= 0) {
+        return memo[start][EVs]; // Return the memoized result if available
+    }
+
+    MinInfo noCurrState;
+
+    // Calculate the result with the current state included
+    withCurrState = minPopVoteAtLeastFast(states, szStates, start + 1, EVs - states[start].electoralVotes, memo);
+    withCurrState.someStates[withCurrState.szSomeStates] = states[start];
+    withCurrState.szSomeStates++;
+    withCurrState.subsetPVs += ((states[start].popularVotes / 2) + 1);
+
+    // Calculate the result with the current state excluded
+    noCurrState = minPopVoteAtLeastFast(states, szStates, start + 1, EVs, memo);
+
+    // Compare results and choose the better one, while also storing it in the memoization table
+    if (noCurrState.sufficientEVs && (noCurrState.subsetPVs < withCurrState.subsetPVs)) {
+        memo[start][EVs] = noCurrState;
+        return noCurrState;
+    } else {
+        memo[start][EVs] = withCurrState;
+        return withCurrState;
+    }
+}

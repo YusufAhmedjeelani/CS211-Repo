@@ -1,0 +1,13 @@
+//Traverse thru wordList
+    //Traverse thru the wordList
+        //Check each char if = user input
+            //If the pattern exits
+                //Increment counter of the pattern /*DEREFENCE*/
+            //If does not exisit
+                //add pattern
+                //IF there is not enough mem for a new pattern
+                    //malloc and move new information to new sized array (double it )
+                //ELSE
+                    //ADD the new pattern
+
+                    

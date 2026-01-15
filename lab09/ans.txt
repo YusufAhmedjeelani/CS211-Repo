@@ -1,0 +1,6 @@
+2. 
+	A. A process begins with a single thread called the main thread
+	B. The arguement call func * f will run the thread routine
+	C. One thread is created for each passenger and each elelvator. Their routine functions are start_passenger and start_elevator.
+
+3. 

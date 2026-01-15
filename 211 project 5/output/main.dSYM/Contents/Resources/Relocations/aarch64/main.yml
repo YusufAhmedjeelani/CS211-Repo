@@ -1,0 +1,22 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/yusufahmedjeelani/Documents/Project Programming/211 project 5/output/main'
+relocations:
+  - { offsetInCU: 0x26, offset: 0x26, size: 0x8, addend: 0x0, symName: _countWordsOfLength, symObjAddr: 0x0, symBinAddr: 0x100002C00, symSize: 0x14C }
+  - { offsetInCU: 0xD7, offset: 0xD7, size: 0x8, addend: 0x0, symName: _countWordsOfLength, symObjAddr: 0x0, symBinAddr: 0x100002C00, symSize: 0x14C }
+  - { offsetInCU: 0x153, offset: 0x153, size: 0x8, addend: 0x0, symName: _buildWordArray, symObjAddr: 0x14C, symBinAddr: 0x100002D4C, symSize: 0x1F8 }
+  - { offsetInCU: 0x1EB, offset: 0x1EB, size: 0x8, addend: 0x0, symName: _findWord, symObjAddr: 0x344, symBinAddr: 0x100002F44, symSize: 0xE8 }
+  - { offsetInCU: 0x259, offset: 0x259, size: 0x8, addend: 0x0, symName: _freeWords, symObjAddr: 0x42C, symBinAddr: 0x10000302C, symSize: 0x6C }
+  - { offsetInCU: 0x2A7, offset: 0x2A7, size: 0x8, addend: 0x0, symName: _insertWordAtFront, symObjAddr: 0x498, symBinAddr: 0x100003098, symSize: 0x54 }
+  - { offsetInCU: 0x2E7, offset: 0x2E7, size: 0x8, addend: 0x0, symName: _getLadderHeight, symObjAddr: 0x4EC, symBinAddr: 0x1000030EC, symSize: 0x54 }
+  - { offsetInCU: 0x32B, offset: 0x32B, size: 0x8, addend: 0x0, symName: _copyLadder, symObjAddr: 0x540, symBinAddr: 0x100003140, symSize: 0xB8 }
+  - { offsetInCU: 0x399, offset: 0x399, size: 0x8, addend: 0x0, symName: _freeLadder, symObjAddr: 0x5F8, symBinAddr: 0x1000031F8, symSize: 0x5C }
+  - { offsetInCU: 0x3E7, offset: 0x3E7, size: 0x8, addend: 0x0, symName: _insertLadderAtBack, symObjAddr: 0x654, symBinAddr: 0x100003254, symSize: 0xB0 }
+  - { offsetInCU: 0x443, offset: 0x443, size: 0x8, addend: 0x0, symName: _popLadderFromFront, symObjAddr: 0x704, symBinAddr: 0x100003304, symSize: 0x14 }
+  - { offsetInCU: 0x46B, offset: 0x46B, size: 0x8, addend: 0x0, symName: _freeLadderList, symObjAddr: 0x718, symBinAddr: 0x100003318, symSize: 0x10 }
+  - { offsetInCU: 0x491, offset: 0x491, size: 0x8, addend: 0x0, symName: _findShortestWordLadder, symObjAddr: 0x728, symBinAddr: 0x100003328, symSize: 0x28 }
+  - { offsetInCU: 0x506, offset: 0x506, size: 0x8, addend: 0x0, symName: _setWord, symObjAddr: 0x750, symBinAddr: 0x100003350, symSize: 0x1FC }
+  - { offsetInCU: 0x594, offset: 0x594, size: 0x8, addend: 0x0, symName: _printLadder, symObjAddr: 0x94C, symBinAddr: 0x10000354C, symSize: 0x68 }
+  - { offsetInCU: 0x5C9, offset: 0x5C9, size: 0x8, addend: 0x0, symName: _printList, symObjAddr: 0x9B4, symBinAddr: 0x1000035B4, symSize: 0x88 }
+  - { offsetInCU: 0x5FE, offset: 0x5FE, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0xA3C, symBinAddr: 0x10000363C, symSize: 0x4C8 }
+...

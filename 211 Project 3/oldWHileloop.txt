@@ -1,0 +1,102 @@
+    
+    while(input != '#' && numGuesses > 0){
+
+        Pattern* PatList = (Pattern*)malloc(capacity * sizeof(Pattern));//THE DYNAMIC ARRAY 
+
+        for(int i = 0; i < maxPat; i++){
+        PatList[i].pat = NULL;
+        PatList[i].count = 0;
+        PatList[i].changes = 0;
+
+        }
+
+        printf("Number of guesses remaining: %d\n", numGuesses);
+        printf("Guess a letter(# to end game): ");
+        scanf(" %c", &input);
+        int letIndex = input - 'a';
+        if(input == '#'){
+            printf("Terminating program...\n");
+            return 0;
+        }//Checks for the terminating #
+        else if(input < 'a' || input > 'z'){
+            printf("Invalid letter...\n");
+        }//Checks for uppercase
+
+        else if(guessLets[letIndex] == true){
+            printf("Letter previously guessed...\n");
+        }//Checks for previously entered letter
+
+        else{
+            numGuesses--;
+            guessLets[letIndex] = true;
+            lastChar[letIndex] = input;
+            if(letterListMode){
+                printf("Previously guessed letters: ");
+                for(int i = 0; i < 26; i++){
+                    if(guessLets[i] == true){
+                        printf(" %c", lastChar[i]);
+                    }
+                }
+                printf("\n");
+                printf("The word looks like %s,\n", finalWord); //DEBUGGING STATEMENT 
+            }
+            
+            for(int i = 0; i < (totalWords + 1); i++){
+                //char* tempPtrWORD = wordList[i];
+
+               printf("test word at i %s\n", wordList[i]);
+                for(int j = 0; j < wordSize; j++){
+                    //printf("this is word j  %c ", tempPtrWORD[j]);
+                    //printf("\n");
+                    
+                    if((wordList[i][j]) == input){
+                        //tempPat[j] = input; //Sets the temporary pattern to input
+                        //numPat++;
+
+                    }//Checks if any words had the input char
+                    else{
+                        tempPat[j] = '-';
+                    }
+                    //Now you have an array for the word that looks like eg: "-oo-"
+                }//Loops through the word
+                
+                for(int j = 0; j < numPat; j++){
+                    if(strcmp(tempPat, PatList[i].pat) == 0){
+                        PatCMP  = true;
+                        PatList[j].count++;
+                        break;
+
+                    }//Checks the the current against the patterns in the dynamic array to see if they are equal
+                    
+                    if(!PatCMP){
+                        if((numPat + 1) > maxPat){
+                            Pattern* newPatList = malloc((maxPat * 2) * sizeof(Pattern*));
+                            maxPat *= 2;
+                            for(int i = 0; i < numPat; i++){
+
+
+                            }//Goes through dynamic array to copy items
+
+
+                        }//Checks if the number of patterns exccedes the number of paterns the dynamic array can hold
+
+                        
+                        else{
+                            PatList[numPat].pat = (char*)malloc(wordSize * sizeof(char));
+                            PatList[numPat].count = 1;
+                            strcpy(PatList[numPat].pat, tempPat); //Copies the temp to the latest pattern in the dynamic array
+                            numPat++;
+
+                        }//The number of patterns does not currently exccede the max the dynamic array
+                        
+
+                    }//Means the patterns are NOT EQUAL
+
+                }//Goes through all the patterns 
+                
+
+            }//LOOPS THRU ENTIRE DICTIONARY
+        
+        }//If the char is a valid entry
+    }
+

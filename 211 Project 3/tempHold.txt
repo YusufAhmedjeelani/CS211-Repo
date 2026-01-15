@@ -1,0 +1,7 @@
+cat
+dog
+bat
+apple
+rat
+jack
+hat
